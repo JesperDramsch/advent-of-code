@@ -124,3 +124,5 @@ $RECYCLE.BIN/
 utils/
 day*.txt
 data/
+
+/[0-9][0-9][0-9][0-9]/utils
