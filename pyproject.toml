@@ -12,7 +12,14 @@ dependencies = [
 new-year = "advent_of_code.new_year:new_year"
 new-day = "advent_of_code.new_day:new_day"
 advent-of-code = "advent_of_code:main"
+aoc = "advent_of_code:main"
+today = "advent_of_code.today:today"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
