@@ -1,5 +1,4 @@
 from day import Day
-from aocd import submit
 
 def main(day, part=1):
     if part == 1:
@@ -8,15 +7,12 @@ def main(day, part=1):
         pass
 
 if __name__ == "__main__":
+    # Quick look at both answers; `uv run submit` checks the examples and submits
     day = Day({number})
     day.download()
 
     day.load()
-    p1 = main(day)
-    print(p1)
-    # submit(p1, part="a", day={number}, year={year})
+    print("Part 1:", main(day))
 
-    # day.load()
-    # p2 = main(day, part=2)
-    # print(p2)
-    # submit(p2, part="b", day={number}, year={year})
+    day.load()
+    print("Part 2:", main(day, part=2))
