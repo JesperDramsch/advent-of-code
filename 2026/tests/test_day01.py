@@ -8,7 +8,27 @@ from day01 import *
 @pytest.fixture(scope="function")
 def example():
     day = Day(1)
-    data = """"""
+    data = """57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76"""
 
     day.load(data)
     return day
@@ -21,14 +41,14 @@ def day():
 
 ## Part 1
 def test_example(example):
-    assert main(example, part=1) == False
+    assert main(example, part=1) == 186276
 
 def test_part1(day):
-    assert main(day, part=1) == False
+    assert main(day, part=1) == 183804900
 
 ## Part 2
 def test_example_p2(example):
-    assert main(example, part=2) == False
+    assert main(example, part=2) == 193050
 
 def test_part2(day):
-    assert main(day, part=2) == False
+    assert main(day, part=2) == 205555632
