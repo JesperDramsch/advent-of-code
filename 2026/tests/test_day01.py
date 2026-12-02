@@ -1,54 +1,74 @@
 import sys
+from pathlib import Path
+
 import pytest
+from aocd.models import Puzzle
+
+from advent_of_code.examples import load_examples
 
 sys.path.insert(0, ".")
 from day import Day
+import day01 as solution
 from day01 import *
 
-@pytest.fixture(scope="function")
-def example():
-    day = Day(1)
-    data = """57
-57
-55
-57
-76
-78
-57
-45
-43
-78
-43
-76
-43
-78
-57
-45
-57
-76
-43
-43
-76"""
+# Load settings for this day; set LOAD = {"typing": int} etc. in day01.py
+LOAD = getattr(solution, "LOAD", {})
 
-    day.load(data)
-    return day
+# Examples come from data/day01.examples if you made one (`uv run examples`), else aocd's guess.
+# Both live outside git, so no puzzle text lands in the repo.
+YEAR = int(Path(__file__).resolve().parents[1].name)
+EXAMPLES = load_examples(YEAR, 1)
+try:
+    PUZZLE = Puzzle(year=YEAR, day=1)
+except Exception as err:  # no token
+    PUZZLE = None
+    print(f"aocd: no puzzle data ({err})")
+
+
+def known_answer(part):
+    """Your accepted answer once aocd has it, so solved days become regression tests."""
+    try:
+        return getattr(PUZZLE, "answer_" + part)
+    except AttributeError:
+        pytest.skip(f"part {part} not solved yet")
+    except Exception as err:  # offline or server error
+        pytest.skip(f"aocd could not check part {part}: {err}")
+
 
 @pytest.fixture(scope="function")
 def day():
-    day = Day(1)
-    day.load()
-    return day
+    data = Path("data", "day01.txt")
+    if not data.is_file() or not data.read_text().strip():
+        try:
+            data.write_text(PUZZLE.input_data)
+        except Exception as err:  # not unlocked yet, no token, offline
+            pytest.skip(f"no puzzle input yet: {err}")
+    return Day(1).load(**LOAD)
+
 
 ## Part 1
-def test_example(example):
-    assert main(example, part=1) == 186276
+@pytest.mark.parametrize("ex", EXAMPLES or [None], ids=lambda ex: "none" if ex is None else None)
+def test_example(ex):
+    if ex is None or ex.answer_a is None:
+        pytest.skip("no example answer for part 1 (yet)")
+    result = str(main(Day(1).load(ex.input_data, **LOAD), part=1))
+    print(ex.input_data)  # pytest shows this only when the test fails
+    assert result == ex.answer_a, f"got {result!r}, expected {ex.answer_a!r}"
+
 
 def test_part1(day):
-    assert main(day, part=1) == 183804900
+    assert str(main(day, part=1)) == known_answer("a")
+
 
 ## Part 2
-def test_example_p2(example):
-    assert main(example, part=2) == 193050
+@pytest.mark.parametrize("ex", EXAMPLES or [None], ids=lambda ex: "none" if ex is None else None)
+def test_example_p2(ex):
+    if ex is None or ex.answer_b is None:
+        pytest.skip("no example answer for part 2 (yet)")
+    result = str(main(Day(1).load(ex.input_data, **LOAD), part=2))
+    print(ex.input_data)  # pytest shows this only when the test fails
+    assert result == ex.answer_b, f"got {result!r}, expected {ex.answer_b!r}"
+
 
 def test_part2(day):
-    assert main(day, part=2) == 205555632
+    assert str(main(day, part=2)) == known_answer("b")
