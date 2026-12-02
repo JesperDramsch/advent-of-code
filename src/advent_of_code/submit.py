@@ -64,7 +64,7 @@ def submit():
     from day import Day
 
     solution = importlib.import_module(f"day{args.day:02d}")
-    answer = solution.main(Day(args.day).load(), part=n)
+    answer = solution.main(Day(args.day).load(**getattr(solution, "LOAD", {})), part=n)
     if answer is None:
         sys.exit(f"main() returned None for part {n}; nothing to submit.")
 

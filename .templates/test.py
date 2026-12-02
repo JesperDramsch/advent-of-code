@@ -8,7 +8,11 @@ from advent_of_code.examples import load_examples
 
 sys.path.insert(0, ".")
 from day import Day
+import day{number:02d} as solution
 from day{number:02d} import *
+
+# Load settings for this day; set LOAD = {{"typing": int}} etc. in day{number:02d}.py
+LOAD = getattr(solution, "LOAD", {{}})
 
 # Examples come from data/day{number:02d}.examples if you made one (`uv run examples`), else aocd's guess.
 # Both live outside git, so no puzzle text lands in the repo.
@@ -39,9 +43,7 @@ def day():
             data.write_text(PUZZLE.input_data)
         except Exception as err:  # not unlocked yet, no token, offline
             pytest.skip(f"no puzzle input yet: {{err}}")
-    day = Day({number})
-    day.load()
-    return day
+    return Day({number}).load(**LOAD)
 
 
 ## Part 1
@@ -49,8 +51,9 @@ def day():
 def test_example(ex):
     if ex is None or ex.answer_a is None:
         pytest.skip("no example answer for part 1 (yet)")
-    result = main(Day({number}).load(ex.input_data), part=1)
-    assert str(result) == ex.answer_a, f"Failure for {{ex.input_data!r}} with {{result!r}}, expecting {{ex.answer_a!r}}"
+    result = str(main(Day({number}).load(ex.input_data, **LOAD), part=1))
+    print(ex.input_data)  # pytest shows this only when the test fails
+    assert result == ex.answer_a, f"got {{result!r}}, expected {{ex.answer_a!r}}"
 
 
 def test_part1(day):
@@ -62,8 +65,9 @@ def test_part1(day):
 def test_example_p2(ex):
     if ex is None or ex.answer_b is None:
         pytest.skip("no example answer for part 2 (yet)")
-    result = main(Day({number}).load(ex.input_data), part=2)
-    assert str(result) == ex.answer_b, f"Failure for {{ex.input_data!r}} with {{result!r}}, expecting {{ex.answer_b!r}}"
+    result = str(main(Day({number}).load(ex.input_data, **LOAD), part=2))
+    print(ex.input_data)  # pytest shows this only when the test fails
+    assert result == ex.answer_b, f"got {{result!r}}, expected {{ex.answer_b!r}}"
 
 
 def test_part2(day):

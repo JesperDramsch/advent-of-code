@@ -12,32 +12,26 @@ class Day:
 
         self.debug = False
 
-    def load(
-        self, data: list = None, typing: type = int, sep: str = "\n", path: str = None, process: bool = True
-    ) -> list:
-        """Loads Data for Problem
-        File _must_ be named dayXX.txt
-        Returns data and makes it available as attribte "data"
+    def load(self, data: str = None, typing: type = None, sep: str = "\n", path: str = None):
+        """Load the puzzle input into `self.data`, as the raw text by default.
 
         Args:
-            data (list, optional):Load computed data not from file. Defaults to None.
-            typing (type, optional): Type of data in list . Defaults to int.
-            sep (str, optional): Separator in input data. Defaults to "\n".
-            path (str, optional): Path to data file. Defaults to None.
-            process (bool, optional): [description]. Defaults t
+            data (str, optional): Use this text instead of the input file, e.g. an example.
+            typing (type, optional): Split on `sep` and convert each piece, e.g. `int` or `str`.
+                Leave out to get the text untouched and parse it in `main`.
+            sep (str, optional): Separator used with `typing`. Defaults to "\n".
+            path (str, optional): Input file. Defaults to data/dayXX.txt.
 
         Returns:
-            list:  Data for Problem
+            Day: self, so `Day(1).load().data` works.
         """
-        if path is None:
-            path = f"data/day{self.day:02d}.txt"
-        if data is not None:
-            self.data = data
-        else:
+        if data is None:
+            path = path or f"data/day{self.day:02d}.txt"
             with open(path) as f:
-                self.data = f.read()
+                data = f.read()
+        self.data = data
 
-        if process:
+        if typing is not None:
             self.data = list(map(typing, self.data.strip().split(sep)))
 
         return self
