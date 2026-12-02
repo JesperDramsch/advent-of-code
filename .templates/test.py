@@ -4,17 +4,20 @@ from pathlib import Path
 import pytest
 from aocd.models import Puzzle
 
+from advent_of_code.examples import load_examples
+
 sys.path.insert(0, ".")
 from day import Day
 from day{number:02d} import *
 
-# Examples and answers come from aocd's local cache at test time, so no puzzle text lands in the repo
+# Examples come from data/day{number:02d}.examples if you made one (`uv run examples`), else aocd's guess.
+# Both live outside git, so no puzzle text lands in the repo.
 YEAR = int(Path(__file__).resolve().parents[1].name)
+EXAMPLES = load_examples(YEAR, {number})
 try:
     PUZZLE = Puzzle(year=YEAR, day={number})
-    EXAMPLES = PUZZLE.examples
-except Exception as err:  # not unlocked yet, no token, offline
-    PUZZLE, EXAMPLES = None, []
+except Exception as err:  # no token
+    PUZZLE = None
     print(f"aocd: no puzzle data ({{err}})")
 
 
@@ -30,17 +33,24 @@ def known_answer(part):
 
 @pytest.fixture(scope="function")
 def day():
+    data = Path("data", "day{number:02d}.txt")
+    if not data.is_file() or not data.read_text().strip():
+        try:
+            data.write_text(PUZZLE.input_data)
+        except Exception as err:  # not unlocked yet, no token, offline
+            pytest.skip(f"no puzzle input yet: {{err}}")
     day = Day({number})
     day.load()
     return day
 
 
 ## Part 1
-@pytest.mark.parametrize("ex", EXAMPLES or [None])
+@pytest.mark.parametrize("ex", EXAMPLES or [None], ids=lambda ex: "none" if ex is None else None)
 def test_example(ex):
     if ex is None or ex.answer_a is None:
         pytest.skip("no example answer for part 1 (yet)")
-    assert str(main(Day({number}).load(ex.input_data), part=1)) == ex.answer_a
+    result = main(Day({number}).load(ex.input_data), part=1)
+    assert str(result) == ex.answer_a, f"Failure for {{ex.input_data!r}} with {{result!r}}, expecting {{ex.answer_a!r}}"
 
 
 def test_part1(day):
@@ -48,11 +58,12 @@ def test_part1(day):
 
 
 ## Part 2
-@pytest.mark.parametrize("ex", EXAMPLES or [None])
+@pytest.mark.parametrize("ex", EXAMPLES or [None], ids=lambda ex: "none" if ex is None else None)
 def test_example_p2(ex):
     if ex is None or ex.answer_b is None:
         pytest.skip("no example answer for part 2 (yet)")
-    assert str(main(Day({number}).load(ex.input_data), part=2)) == ex.answer_b
+    result = main(Day({number}).load(ex.input_data), part=2)
+    assert str(result) == ex.answer_b, f"Failure for {{ex.input_data!r}} with {{result!r}}, expecting {{ex.answer_b!r}}"
 
 
 def test_part2(day):

@@ -17,6 +17,7 @@ aoc = "advent_of_code:main"
 today = "advent_of_code.today:today"
 stars = "advent_of_code.stars:stars"
 submit = "advent_of_code.submit:submit"
+examples = "advent_of_code.examples:examples"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
