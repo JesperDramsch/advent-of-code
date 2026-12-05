@@ -1,10 +1,39 @@
+# Version updates once a year, on 20 November before the puzzles start, and
+# immediate, grouped security fixes, from the template in
+# JesperDramsch/claude-tools (coding/skills/ci-minutes/references/dependabot.yml),
+# whose ci-minutes skill lists each repo's cadence. The schedule and cooldown
+# apply to version updates only; security updates open as soon as an advisory
+# lands.
+# Options: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+
 version: 2
 updates:
-- package-ecosystem: "pip"
-  directory: "/"
-  schedule:
-    interval: "daily"
-- package-ecosystem: "github-actions"
-  directory: "/"
-  schedule:
-    interval: "daily"
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "cron"
+      cronjob: "0 6 20 11 *"
+    cooldown:
+      default-days: 7
+    groups:
+      uv:
+        applies-to: version-updates
+        patterns: ["*"]
+      uv-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "cron"
+      cronjob: "0 6 20 11 *"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns: ["*"]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
